@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Passport Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Courier+Prime:wght@400;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE   the passport office behind the counter: friendly, tidy, a little official
 IDEA    the same booklet as the attendee page — green leather, mint guilloche paper, ink
 PICTURE the printable stamp-station cards and the visitor ledger
 COLOUR  forest green + gold foil, mint paper, stamp inks for accents
-TYPE    Fraunces soft for titles, Nunito for UI, Courier Prime for numbers and codes
+TYPE    Archivo for titles and UI, IBM Plex Mono for numbers and codes
 */
 :root{--desk:#dfe7dc;--paper:#f6f8f1;--paper2:#eef3e9;--ink:#22302a;--mute:#66756a;--line:#d3ddcd;--g:#2f5234;--g2:#24422a;--gold:#d8b45e;--gl:#e4ecdf;--warn:#a63d2b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif}
-h1,h2{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+h1,h2{font-family:Archivo,sans-serif;font-stretch:95%}
 h1{font-size:22px;margin:0;color:var(--gold);font-weight:700}
 h2{font-size:26px;line-height:1.1;margin:0 0 4px;color:var(--g);font-weight:700}
-h3{font:700 17px Fraunces,serif;margin:0 0 10px;color:var(--g)}
-.mono,td.n,.tile b,.link{font-family:"Courier Prime",monospace}
-button,.btn{font:800 15px Nunito,sans-serif;border:0;border-radius:12px;padding:11px 18px;background:var(--g);color:#f3e5bd;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 #1c3321}
+h3{font:700 17px Archivo,sans-serif;margin:0 0 10px;color:var(--g)}
+.mono,td.n,.tile b,.link{font-family:"IBM Plex Mono",monospace}
+button,.btn{font:800 15px Archivo,sans-serif;border:0;border-radius:12px;padding:11px 18px;background:var(--g);color:#f3e5bd;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 #1c3321}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 #1c3321}
 button.ghost{background:#fff;color:var(--g);box-shadow:0 0 0 1.5px var(--line) inset}
 button.danger{background:transparent;color:var(--warn);box-shadow:0 0 0 1.5px #e6c6c0 inset}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-input,textarea{font:16px Nunito,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input,textarea{font:16px Archivo,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 label{display:block;font-weight:800;font-size:13px;margin:14px 0 6px;color:var(--mute)}
 .hint{color:var(--mute);font-size:13px;margin:4px 0 0}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);background:var(--g);box-shadow:inset 0 -3px 0 #1c3321}
@@ -39,7 +39,7 @@ header button.ghost{background:transparent;color:#f3e5bd;box-shadow:0 0 0 1.5px 
 .evlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
 .evlist button{width:100%;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:0;background:transparent;color:var(--ink);border-radius:10px;padding:10px 12px;text-align:left;box-shadow:none}
 .evlist button:hover{background:var(--gl)}.evlist button.on{background:#fff;box-shadow:0 0 0 1.5px var(--line) inset}
-.evlist small{color:var(--mute);font-weight:600;font-family:"Courier Prime",monospace}
+.evlist small{color:var(--mute);font-weight:600;font-family:"IBM Plex Mono",monospace}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
 .tile{background:#fff;border-radius:12px;padding:14px 16px;border:1.5px dashed var(--line)}
 .tile b{display:block;font-size:clamp(28px,4vw,38px);line-height:1.1;color:var(--g)}.tile span{font-size:13px;color:var(--mute);font-weight:700}
@@ -51,9 +51,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .sp{flex:1}
 .qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:16px}
 .qr{position:relative;border-radius:14px;padding:16px 14px 14px;text-align:center;break-inside:avoid;background:#fff;border:2.5px solid var(--g);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5.5px var(--g)}
-.qr .k{font:700 11px "Courier Prime",monospace;letter-spacing:.2em;color:var(--mute)}
+.qr .k{font:700 11px "IBM Plex Mono",monospace;letter-spacing:.2em;color:var(--mute)}
 .qr img{width:100%;max-width:190px;image-rendering:pixelated;margin:6px 0 2px}
-.qr b{display:block;font:700 19px/1.15 Fraunces,serif;color:var(--g);margin-top:4px}
+.qr b{display:block;font:700 19px/1.15 Archivo,sans-serif;color:var(--g);margin-top:4px}
 .qr small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
 .qr.entry{background:var(--g);color:#f3e5bd;box-shadow:inset 0 0 0 4px var(--g),inset 0 0 0 5.5px var(--gold);border-color:var(--g)}
 .qr.entry b{color:var(--gold)}.qr.entry .k,.qr.entry small{color:#cfe0c8}
