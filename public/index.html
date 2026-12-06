@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Courier+Prime:wght@400;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   the passport office behind the counter: friendly, tidy, a little official
+IDEA    the same booklet as the attendee page — green leather, mint guilloche paper, ink
+PICTURE the printable stamp-station cards and the visitor ledger
+COLOUR  forest green + gold foil, mint paper, stamp inks for accents
+TYPE    Fraunces soft for titles, Nunito for UI, Courier Prime for numbers and codes
+*/
+:root{--desk:#dfe7dc;--paper:#f6f8f1;--paper2:#eef3e9;--ink:#22302a;--mute:#66756a;--line:#d3ddcd;--g:#2f5234;--g2:#24422a;--gold:#d8b45e;--gl:#e4ecdf;--warn:#a63d2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif}
+h1,h2{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100}
+h1{font-size:22px;margin:0;color:var(--gold);font-weight:700}
+h2{font-size:26px;line-height:1.1;margin:0 0 4px;color:var(--g);font-weight:700}
+h3{font:700 17px Fraunces,serif;margin:0 0 10px;color:var(--g)}
+.mono,td.n,.tile b,.link{font-family:"Courier Prime",monospace}
+button,.btn{font:800 15px Nunito,sans-serif;border:0;border-radius:12px;padding:11px 18px;background:var(--g);color:#f3e5bd;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 #1c3321}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #1c3321}
+button.ghost{background:#fff;color:var(--g);box-shadow:0 0 0 1.5px var(--line) inset}
+button.danger{background:transparent;color:var(--warn);box-shadow:0 0 0 1.5px #e6c6c0 inset}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea{font:16px Nunito,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+label{display:block;font-weight:800;font-size:13px;margin:14px 0 6px;color:var(--mute)}
+.hint{color:var(--mute);font-size:13px;margin:4px 0 0}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);background:var(--g);box-shadow:inset 0 -3px 0 #1c3321}
+header .brand{display:flex;align-items:center;gap:10px}
+header svg{width:34px;height:34px}
+header button.ghost{background:transparent;color:#f3e5bd;box-shadow:0 0 0 1.5px rgba(216,180,94,.5) inset}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;padding:22px max(4vw,16px);max-width:1280px;margin:auto}
+.card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 12 Q15 2 30 12 T60 12 T90 12 T120 12' fill='none' stroke='%23dfe8d9' stroke-width='.8'/%3E%3C/svg%3E"),linear-gradient(var(--paper),var(--paper2));border-radius:6px 16px 16px 6px;padding:22px;box-shadow:inset 8px 0 10px -8px rgba(40,70,45,.3),0 10px 24px -16px rgba(30,50,35,.45),0 2px 0 #c9d6c3}
+.evlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.evlist button{width:100%;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:0;background:transparent;color:var(--ink);border-radius:10px;padding:10px 12px;text-align:left;box-shadow:none}
+.evlist button:hover{background:var(--gl)}.evlist button.on{background:#fff;box-shadow:0 0 0 1.5px var(--line) inset}
+.evlist small{color:var(--mute);font-weight:600;font-family:"Courier Prime",monospace}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.tile{background:#fff;border-radius:12px;padding:14px 16px;border:1.5px dashed var(--line)}
+.tile b{display:block;font-size:clamp(28px,4vw,38px);line-height:1.1;color:var(--g)}.tile span{font-size:13px;color:var(--mute);font-weight:700}
+.tile:nth-child(2) b{color:#b4432f}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 8px;border-bottom:1.5px dashed var(--line);text-align:left;font-size:15px}th{font-size:12px;color:var(--mute);font-weight:800}
+td.n,th.n{text-align:right;white-space:nowrap}
+.bar{height:8px;background:#e3eadf;border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:9px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{flex:1}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:16px}
+.qr{position:relative;border-radius:14px;padding:16px 14px 14px;text-align:center;break-inside:avoid;background:#fff;border:2.5px solid var(--g);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5.5px var(--g)}
+.qr .k{font:700 11px "Courier Prime",monospace;letter-spacing:.2em;color:var(--mute)}
+.qr img{width:100%;max-width:190px;image-rendering:pixelated;margin:6px 0 2px}
+.qr b{display:block;font:700 19px/1.15 Fraunces,serif;color:var(--g);margin-top:4px}
+.qr small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.qr.entry{background:var(--g);color:#f3e5bd;box-shadow:inset 0 0 0 4px var(--g),inset 0 0 0 5.5px var(--gold);border-color:var(--g)}
+.qr.entry b{color:var(--gold)}.qr.entry .k,.qr.entry small{color:#cfe0c8}
+.qr.entry img{background:#fff;border-radius:8px;padding:6px}
+.tabs{display:flex;gap:4px;margin:18px 0 0;border-bottom:1.5px dashed var(--line);overflow-x:auto}
+.tabs button{background:none;color:var(--mute);border-radius:10px 10px 0 0;box-shadow:none;padding:10px 14px}
+.tabs button.on{color:var(--g);background:#fff;box-shadow:0 0 0 1.5px var(--line) inset}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+.err{color:var(--warn);font-size:14px;min-height:20px;margin-top:8px;font-weight:700}
+.gate{max-width:380px;margin:12vh auto;text-align:center}
+.gate form{text-align:left}
+.gate svg{width:64px;margin-bottom:6px}
+.link{font-size:13px;background:#fff;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere;border:1.5px dashed var(--line)}
+.x{background:none;color:var(--mute);padding:4px 10px;min-height:34px;font-size:18px;box-shadow:none}.x:hover{background:#f6e5e2;color:var(--warn)}
+.hide{display:none!important}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiles .tile:last-child{grid-column:span 2}}
+@media print{
+  body{background:#fff}header,aside,.tabs,.noprint,#stats,#main>.row{display:none!important}
+  .wrap{display:block;padding:0}.card{background:none;box-shadow:none;padding:0}
+  .qrs{grid-template-columns:repeat(2,1fr);gap:22px}.qr{padding:26px;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qr img{max-width:250px}.qr b{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<section id="gate" class="gate card hide">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#2f5234"/><circle cx="50" cy="50" r="46" fill="none" stroke="#d8b45e" stroke-width="4"/><path d="M50 84V22" stroke="#d8b45e" stroke-width="5" stroke-linecap="round"/><path d="M50 36C40 33 35 25 36 18 44 20 50 27 50 36ZM50 36C60 33 65 25 64 18 56 20 50 27 50 36ZM50 54C38 52 31 44 31 36 41 38 50 44 50 54ZM50 54C62 52 69 44 69 36 59 38 50 44 50 54ZM50 72C40 72 32 65 30 57 40 57 48 64 50 72ZM50 72C60 72 68 65 70 57 60 57 52 64 50 72Z" fill="#d8b45e"/></svg>
+  <h2>Passport office</h2>
+  <p class="hint">Enter the admin key set on your Netlify site.</p>
+  <form id="gateForm"><label for="key">Admin key</label><input id="key" type="password" autocomplete="current-password"><div class="err" id="gateErr"></div><button>Sign in</button></form>
+</section>
+
+<div id="app" class="hide">
+  <header><div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#d8b45e" stroke-width="4"/><path d="M50 84V22" stroke="#d8b45e" stroke-width="5" stroke-linecap="round"/><path d="M50 36C40 33 35 25 36 18 44 20 50 27 50 36ZM50 36C60 33 65 25 64 18 56 20 50 27 50 36ZM50 54C38 52 31 44 31 36 41 38 50 44 50 54ZM50 54C62 52 69 44 69 36 59 38 50 44 50 54ZM50 72C40 72 32 65 30 57 40 57 48 64 50 72ZM50 72C60 72 68 65 70 57 60 57 52 64 50 72Z" fill="#d8b45e"/></svg><h1>Passport office</h1></div><button class="ghost" id="logout">Sign out</button></header>
+  <div class="wrap">
+    <aside class="card">
+      <button id="newBtn" style="width:100%;justify-content:center">New event</button>
+      <ul class="evlist" id="evlist"></ul>
+    </aside>
+    <main class="card" id="main"></main>
+  </div>
+</div>
+
+<template id="tNew">
+  <h2>New event</h2>
+  <form id="newForm">
+    <label for="nName">Event name</label><input id="nName" required placeholder="Spring Wellness Fair 2027">
+    <div class="row" style="align-items:flex-start">
+      <div class="sp"><label for="nDate">Date</label><input id="nDate" type="date"></div>
+      <div style="width:150px"><label for="nReq">Booths needed</label><input id="nReq" type="number" min="1" value="3"></div>
+    </div>
+    <label for="nReward">Reward</label><input id="nReward" value="pizza &amp; refreshments">
+    <label for="nBooths">Clubs / orgs attending</label>
+    <textarea id="nBooths" rows="9" placeholder="Counseling Center&#10;Yoga Club&#10;Campus Rec&#10;Nutrition Society"></textarea>
+    <p class="hint">One per line. You can add more later.</p>
+    <div class="err" id="newErr"></div>
+    <button>Create &amp; make stamp cards</button>
+  </form>
+</template>
+
+<script src="vendor/qrcode.js"></script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let KEY = localStorage.getItem("adminKey") || "";
+let current = null, tab = "stats", timer = null, lastStats = null;
+
+async function api(path, opts = {}) {
+  const r = await fetch("/api/" + path, {
+    method: opts.method || "GET",
+    headers: { "content-type": "application/json", "x-admin-key": KEY },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "login") { showGate(); throw new Error("Signed out"); }
+  if (!r.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+function qrImg(text) {
+  const q = qrcode(0, "M"); q.addData(text); q.make();
+  return q.createDataURL(8, 2);
+}
+const passportURL = (e) => `${location.origin}/p.html?e=${e.id}`;
+const boothURL = (e, b) => `${location.origin}/p.html?e=${e.id}&b=${b.token}`;
+const ago = (t) => { if (!t) return "—"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+
+function showGate() { $("#app").classList.add("hide"); $("#gate").classList.remove("hide"); $("#key").focus(); clearInterval(timer); }
+async function showApp() { $("#gate").classList.add("hide"); $("#app").classList.remove("hide"); await loadList(); }
+
+$("#gateForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); KEY = $("#key").value.trim(); $("#gateErr").textContent = "";
+  try { await api("login", { method: "POST" }); localStorage.setItem("adminKey", KEY); showApp(); }
+  catch (e) { $("#gateErr").textContent = e.message; }
+});
+$("#logout").onclick = () => { localStorage.removeItem("adminKey"); KEY = ""; showGate(); };
+
+async function loadList(selectId) {
+  const list = await api("events");
+  $("#evlist").innerHTML = list.length ? list.map((e) =>
+    `<li><button data-id="${esc(e.id)}" class="${current && current.id === e.id ? "on" : ""}">${esc(e.name)}<small>${esc(e.date || "No date")} · ${e.booths} booths</small></button></li>`).join("")
+    : `<li class="hint" style="padding:8px">No events yet.</li>`;
+  const id = selectId || (current && current.id) || (list[0] && list[0].id);
+  if (id) openEvent(id); else showNew();
+}
+$("#evlist").addEventListener("click", (ev) => { const b = ev.target.closest("button[data-id]"); if (b) openEvent(b.dataset.id); });
+$("#newBtn").onclick = showNew;
+
+function showNew() {
+  clearInterval(timer); current = null;
+  document.querySelectorAll(".evlist button").forEach((b) => b.classList.remove("on"));
+  $("#main").innerHTML = ""; $("#main").append($("#tNew").content.cloneNode(true));
+  $("#nName").focus();
+  $("#newForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault(); $("#newErr").textContent = "";
+    const booths = $("#nBooths").value.split("\n").map((s) => s.trim()).filter(Boolean);
+    try {
+      const e = await api("events", { method: "POST", body: { name: $("#nName").value, date: $("#nDate").value, required: $("#nReq").value, reward: $("#nReward").value, booths } });
+      tab = "qr"; current = e; await loadList(e.id);
+    } catch (e) { $("#newErr").textContent = e.message; }
+  });
+}
+
+async function openEvent(id) {
+  clearInterval(timer);
+  document.querySelectorAll(".evlist button").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
+  if (!current || current.id !== id) { current = await api("events/" + id); lastStats = null; }
+  render();
+  timer = setInterval(refreshStats, 15000);
+}
+
+function render() {
+  const e = current;
+  $("#main").innerHTML = `
+    <div class="row"><div class="sp"><h2>${esc(e.name)}</h2><div class="hint">${esc(e.date || "No date")} · ${e.booths.length} booths · ${e.required} needed for ${esc(e.reward)}</div></div></div>
+    <div class="tabs" role="tablist">
+      <button data-tab="stats" class="${tab === "stats" ? "on" : ""}">Stamp ledger</button>
+      <button data-tab="qr" class="${tab === "qr" ? "on" : ""}">Stamp cards</button>
+      <button data-tab="edit" class="${tab === "edit" ? "on" : ""}">Booths &amp; settings</button>
+    </div>
+    <div id="pane"></div>`;
+  $("#main .tabs").onclick = (ev) => { const b = ev.target.closest("button[data-tab]"); if (b) { tab = b.dataset.tab; render(); } };
+  ({ stats: renderStats, qr: renderQR, edit: renderEdit })[tab]();
+}
+
+async function refreshStats() {
+  if (!current) return;
+  try { lastStats = await api(`events/${current.id}/stats`); if (tab === "stats") drawStats(); } catch {}
+}
+function renderStats() {
+  $("#pane").innerHTML = `<div id="stats"><div class="empty">Loading scans…</div></div>`;
+  if (lastStats) drawStats(); refreshStats();
+}
+function drawStats() {
+  const s = lastStats, el = $("#stats"); if (!el) return;
+  const max = Math.max(1, ...s.booths.map((b) => b.unique));
+  const rows = [...s.booths].sort((a, b) => b.unique - a.unique || b.scans - a.scans);
+  el.innerHTML = `
+    <div class="tiles">
+      <div class="tile"><b>${s.passports}</b><span>Passports issued</span></div>
+      <div class="tile"><b>${s.completed}</b><span>Earned ${esc(current.reward)}</span></div>
+      <div class="tile"><b>${s.totalScans}</b><span>Total scans</span></div>
+    </div>
+    <div class="row noprint"><span class="hint sp">Updates every 15 seconds.</span><button class="ghost" id="csv">Export CSV</button><button class="ghost" id="ref">Refresh</button></div>
+    <table><thead><tr><th>Booth</th><th class="n">Stamps given</th><th class="n">Total scans</th><th class="n">Last scan</th></tr></thead>
+    <tbody>${rows.map((b) => `<tr><td>${esc(b.name)}<div class="bar"><i style="width:${(b.unique / max) * 100}%"></i></div></td><td class="n"><b>${b.unique}</b></td><td class="n">${b.scans}</td><td class="n">${ago(b.last)}</td></tr>`).join("")}</tbody></table>
+    <p class="hint">Stamps given = unique passports (phones) stamped by that booth. Total scans includes repeat scans.</p>`;
+  $("#ref").onclick = refreshStats;
+  $("#csv").onclick = () => {
+    const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+    const lines = [["Booth", "Visitors", "Total scans", "Last scan"].map(q).join(",")]
+      .concat(rows.map((b) => [b.name, b.unique, b.scans, b.last ? new Date(b.last).toLocaleString() : ""].map(q).join(",")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+    a.download = `${current.name.replace(/[^\w-]+/g, "_")}_scans.csv`; a.click();
+  };
+}
+
+function renderQR() {
+  const e = current;
+  $("#pane").innerHTML = `
+    <div class="row noprint" style="margin-top:14px"><p class="hint sp" style="margin:0">Print one stamp card per club. Put the green “Start here” card at the entrance so people can pick up their passport.</p><button id="print">Print stamp cards</button></div>
+    <div class="qrs">
+      <div class="qr entry"><div class="k">WELLNESS PASSPORT</div><img alt="" src="${qrImg(passportURL(e))}"><b>Start here</b><small>Scan to pick up your ${esc(e.name)} passport</small></div>
+      ${e.booths.map((b) => `<div class="qr"><div class="k">STAMP STATION</div><img alt="" src="${qrImg(boothURL(e, b))}"><b>${esc(b.name)}</b><small>Chatted with us? Scan for your stamp!</small></div>`).join("")}
+    </div>
+    <p class="hint noprint" style="margin-top:16px">Passport link to share:</p><div class="link noprint">${esc(passportURL(e))}</div>`;
+  $("#print").onclick = () => window.print();
+}
+
+function renderEdit() {
+  const e = current;
+  $("#pane").innerHTML = `
+    <h3 style="margin-top:18px">Booths</h3>
+    <table><tbody>${e.booths.map((b) => `<tr><td>${esc(b.name)}</td><td class="n"><button class="x" data-del="${esc(b.id)}" aria-label="Remove ${esc(b.name)}">×</button></td></tr>`).join("")}</tbody></table>
+    <label for="addB">Add clubs / orgs (one per line)</label><textarea id="addB" rows="3"></textarea>
+    <button class="ghost" id="addBtn" style="margin-top:8px">Add booths</button>
+    <h3 style="margin-top:28px">Settings</h3>
+    <label for="sName">Event name</label><input id="sName" value="${esc(e.name)}">
+    <div class="row" style="align-items:flex-start"><div class="sp"><label for="sDate">Date</label><input id="sDate" type="date" value="${esc(e.date)}"></div>
+    <div style="width:150px"><label for="sReq">Booths needed</label><input id="sReq" type="number" min="1" value="${e.required}"></div></div>
+    <label for="sRew">Reward</label><input id="sRew" value="${esc(e.reward)}">
+    <div class="err" id="eErr"></div>
+    <div class="row"><button id="save">Save settings</button><span class="sp"></span><button class="danger" id="delEv">Delete event</button></div>
+    <div id="confirm" class="hide card" style="margin-top:12px;border-color:#e6c6c0"><p style="margin-top:0">Delete <b>${esc(e.name)}</b> and all its scan data? This can't be undone.</p><div class="row"><button class="danger" id="yes">Yes, delete</button><button class="ghost" id="no">Cancel</button></div></div>`;
+  const fail = (err) => { $("#eErr").textContent = err.message; };
+  $("#pane").addEventListener("click", async (ev) => {
+    const d = ev.target.closest("[data-del]"); if (!d) return;
+    try { current = await api(`events/${e.id}/booths/${d.dataset.del}`, { method: "DELETE" }); lastStats = null; render(); loadList(); } catch (err) { fail(err); }
+  });
+  $("#addBtn").onclick = async () => {
+    const names = $("#addB").value.split("\n").map((s) => s.trim()).filter(Boolean); if (!names.length) return;
+    try { current = await api(`events/${e.id}/booths`, { method: "POST", body: { names } }); lastStats = null; render(); loadList(); } catch (err) { fail(err); }
+  };
+  $("#save").onclick = async () => {
+    try { current = await api(`events/${e.id}`, { method: "POST", body: { name: $("#sName").value, date: $("#sDate").value, required: $("#sReq").value, reward: $("#sRew").value } }); render(); loadList(); } catch (err) { fail(err); }
+  };
+  $("#delEv").onclick = () => $("#confirm").classList.remove("hide");
+  $("#no").onclick = () => $("#confirm").classList.add("hide");
+  $("#yes").onclick = async () => {
+    try { await api(`events/${e.id}`, { method: "DELETE" }); current = null; tab = "stats"; loadList(); } catch (err) { fail(err); }
+  };
+}
+
+if (KEY) api("login", { method: "POST" }).then(showApp).catch(showGate); else showGate();
+}
+</script>
+</body>
+</html>

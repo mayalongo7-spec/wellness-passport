@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellness Passport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Courier+Prime:wght@400;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   sweet, a little playful, like a souvenir you keep in a drawer
+IDEA    a real travel passport: leather cover, ID page, visa pages full of ink stamps
+PICTURE the stamps themselves — each booth leaves a wobbly inked stamp
+COLOUR  forest-green cover with gold foil, mint guilloche paper, five stamp inks
+TYPE    Fraunces (soft) for titles, Courier Prime for typed fields, Nunito for UI
+*/
+:root{--desk:#dfe7dc;--cover:#2f5234;--cover2:#24422a;--gold:#d8b45e;--paper:#f6f8f1;--paper2:#e9f0e3;--ink:#22302a;--mute:#6c7a6f;--line:#cfdac9;--g:#2f6b3c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;padding:28px 14px 120px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#eef3ea,transparent 50%),radial-gradient(circle at 90% 90%,#cfdccb,transparent 55%);z-index:-1}
+.book{max-width:410px;margin:0 auto;perspective:1600px}
+
+/* ---------- cover ---------- */
+.cover{position:relative;aspect-ratio:5/7;border-radius:8px 18px 18px 8px;background:
+  radial-gradient(circle at 30% 20%,rgba(255,255,255,.08),transparent 60%),
+  repeating-linear-gradient(45deg,rgba(0,0,0,.03) 0 2px,transparent 2px 5px),var(--cover);
+  box-shadow:inset 10px 0 14px -6px rgba(0,0,0,.45),inset -2px 0 0 rgba(255,255,255,.06),0 18px 40px -12px rgba(30,50,35,.55),0 3px 0 #1c3321;
+  color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 26px;cursor:pointer;transform-origin:left center;transition:transform .9s cubic-bezier(.5,.1,.3,1),opacity .9s;border:0;width:100%;font:inherit}
+.cover:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.cover .foil{background:linear-gradient(160deg,#f3dc9c,#c99a3d 45%,#ecd08a 60%,#b98a33);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .t1{font:700 15px/1 "Courier Prime",monospace;letter-spacing:.32em;margin:0}
+.cover .t2{font:800 clamp(38px,11vw,50px)/1 Fraunces,serif;font-variation-settings:"SOFT" 100;margin:6px 0 0;letter-spacing:.04em}
+.cover svg{width:46%;margin:26px 0;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.cover .ev{font:600 17px/1.3 Fraunces,serif;margin:0;color:#e9d39a}
+.cover .chip{position:absolute;bottom:24px;left:50%;translate:-50% 0;width:34px;height:22px;border:1.5px solid var(--gold);border-radius:4px;opacity:.7}
+.cover .chip::before{content:"";position:absolute;inset:5px 10px;border:1.5px solid var(--gold);border-radius:50%}
+.tap{font:700 13px Nunito,sans-serif;color:#cfe0c8;margin-top:14px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.book.open .cover{transform:rotateY(-170deg);opacity:0;pointer-events:none}
+.book.gone .cover{display:none}
+
+/* ---------- pages ---------- */
+.inside{display:none}
+.book.open .inside{display:block;animation:rise .6s .35s both}
+.book.gone .inside{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.page{position:relative;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 12 Q15 2 30 12 T60 12 T90 12 T120 12' fill='none' stroke='%23d5e2cf' stroke-width='.8'/%3E%3Cpath d='M0 18 Q15 8 30 18 T60 18 T90 18 T120 18' fill='none' stroke='%23e2ebdc' stroke-width='.6'/%3E%3C/svg%3E"),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  border-radius:6px 14px 14px 6px;padding:26px 22px 20px;margin-bottom:16px;
+  box-shadow:inset 8px 0 10px -8px rgba(40,70,45,.35),0 1px 0 #fff inset,0 12px 26px -16px rgba(30,50,35,.5),0 2px 0 #c9d6c3,0 4px 0 #dde6d8}
+.page::after{content:attr(data-n);position:absolute;bottom:8px;right:16px;font:700 11px "Courier Prime",monospace;color:#9aab9c}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1.5px dashed var(--line);padding-bottom:8px;margin-bottom:16px}
+.ph h2{font:700 22px/1.1 Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--cover);margin:0}
+.ph span{font:700 12px "Courier Prime",monospace;color:var(--mute)}
+
+/* ID page */
+.id{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px}
+.photo{aspect-ratio:4/5;border-radius:8px;background:#dfe9da;border:1.5px solid #c3d2bd;display:grid;place-items:center;overflow:hidden;position:relative}
+.photo svg{width:88%}
+.field{margin-bottom:9px}
+.field small{display:block;font:700 10px/1.2 Nunito,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.field b{font:700 15px/1.25 "Courier Prime",monospace;color:var(--ink);overflow-wrap:anywhere}
+.sig{grid-column:1/-1;display:flex;align-items:flex-end;gap:10px;margin-top:4px}
+.sig small{font:700 10px Nunito,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.sig i{flex:1;border-bottom:1.5px solid #b5c4b0;font:italic 600 20px Fraunces,serif;color:#3a5a8c;padding-left:8px;font-style:italic}
+.mrz{margin-top:16px;font:700 12.5px/1.45 "Courier Prime",monospace;color:#4b5a50;letter-spacing:.08em;word-break:break-all;background:rgba(255,255,255,.5);border-radius:6px;padding:8px 10px}
+
+/* stamps page */
+.count{display:flex;align-items:center;gap:8px;margin:-6px 0 16px;font-weight:700;color:var(--mute);font-size:14px}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid #b8c8b3}.dots i.on{background:var(--g);border-color:var(--g)}
+.stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.slot{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.slot.empty{border:2px dashed #c7d4c2;border-radius:50%;text-align:center;padding:16%;color:#98a99a;font:700 13px/1.25 Nunito,sans-serif}
+.slot.empty em{display:block;font:400 11px "Courier Prime",monospace;margin-top:4px;font-style:normal}
+.slot svg{width:100%;height:100%;overflow:visible}
+.slot.fresh svg{animation:thunk .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes thunk{0%{transform:scale(1.7) rotate(var(--r));opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(var(--r))}}
+
+/* reward page */
+.reward{text-align:center;padding:8px 0 6px}
+.reward .locked{border:2px dashed #c7d4c2;border-radius:14px;padding:26px 16px;color:var(--mute)}
+.reward .locked b{display:block;font:700 20px Fraunces,serif;color:var(--cover);margin-bottom:4px}
+.approved{display:inline-block;transform:rotate(-7deg);color:#b4432f;border:4px double currentColor;border-radius:12px;padding:12px 20px 10px;margin:10px 0 16px;filter:url(#ink)}
+.approved .a1{font:800 34px/1 Fraunces,serif;letter-spacing:.06em}
+.approved .a2{font:700 14px/1.3 "Courier Prime",monospace;margin-top:6px;text-transform:uppercase}
+.valid{font:700 14px "Courier Prime",monospace;color:var(--ink);background:#fff7d9;border-radius:6px;display:inline-block;padding:6px 10px}
+.reward p{margin:12px 0 0;font-weight:700;color:var(--mute)}
+
+/* bottom desk */
+.desk{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--desk) 35%);display:flex;justify-content:center;pointer-events:none}
+.desk button{pointer-events:auto}
+.btn{font:800 17px Nunito,sans-serif;border:0;border-radius:16px;padding:15px 24px;background:var(--cover);color:#f3e5bd;cursor:pointer;min-height:52px;box-shadow:0 4px 0 #1c3321,0 10px 20px -8px rgba(30,50,35,.6);display:inline-flex;align-items:center;gap:10px;width:100%;max-width:410px;justify-content:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1c3321}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:22px;height:22px}
+.note{position:fixed;left:50%;bottom:92px;translate:-50% 0;background:#fffdf4;color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;box-shadow:0 8px 24px -8px rgba(0,0,0,.3);max-width:calc(100% - 28px);text-align:center;transition:opacity .3s,transform .3s;z-index:5}
+.note.hide{opacity:0;transform:translateY(8px);pointer-events:none}
+.note.bad{background:#fbe9e4;color:#8d2f1f}
+
+/* scanner sheet */
+.sheet{position:fixed;inset:0;background:rgba(20,35,25,.72);display:grid;place-items:center;padding:20px;z-index:10}
+.sheet .box{background:var(--paper);border-radius:20px;padding:18px;width:100%;max-width:380px;text-align:center}
+.sheet h3{font:700 20px Fraunces,serif;color:var(--cover);margin:0 0 4px}
+.sheet p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.viewer{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:1}
+.viewer video{width:100%;height:100%;object-fit:cover;display:block}
+.viewer::after{content:"";position:absolute;inset:18%;border:3px solid rgba(243,229,189,.9);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.ghost{margin-top:12px;font:800 15px Nunito,sans-serif;background:transparent;border:2px solid var(--line);color:var(--cover);border-radius:12px;padding:10px 20px;min-height:44px;cursor:pointer}
+.msgcard{text-align:center;color:#cfe0c8;font-weight:700;margin-top:18px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){.cover{transition:opacity .3s}.book.open .cover{transform:none}.tap,.slot.fresh svg,.book.open .inside{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.35" result="m"/>
+      <feComposite in="d" in2="m" operator="in"/>
+    </filter>
+    <g id="sprig">
+      <path d="M50 88 C50 70 50 50 50 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M50 30 C38 26 32 16 34 8 C44 10 50 20 50 30Z M50 30 C62 26 68 16 66 8 C56 10 50 20 50 30Z M50 50 C36 48 28 38 28 28 C40 30 50 38 50 50Z M50 50 C64 48 72 38 72 28 C60 30 50 38 50 50Z M50 70 C38 70 28 62 26 52 C38 52 48 60 50 70Z M50 70 C62 70 72 62 74 52 C62 52 52 60 50 70Z" fill="currentColor"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="book" id="book">
+  <button class="cover" id="cover" aria-label="Open your passport">
+    <p class="t1 foil">WELLNESS FAIR</p>
+    <p class="t2 foil">Passport</p>
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#d8b45e" stroke-width="2"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#d8b45e" stroke-width="1" stroke-dasharray="2 3"/>
+      <g transform="translate(22 20) scale(.56)" color="#d8b45e"><use href="#sprig"/></g>
+    </svg>
+    <p class="ev foil" id="coverEv">&nbsp;</p>
+    <span class="tap" id="tap">Tap to open</span>
+    <span class="chip" aria-hidden="true"></span>
+  </button>
+
+  <div class="inside" id="inside">
+    <section class="page" data-n="1" aria-label="Identity page">
+      <div class="ph"><h2>Passport</h2><span id="pno"></span></div>
+      <div class="id">
+        <div class="photo" aria-hidden="true">
+          <svg viewBox="0 0 100 125">
+            <circle cx="50" cy="48" r="22" fill="#f4d9c4"/>
+            <path d="M14 125 C14 92 30 78 50 78 C70 78 86 92 86 125Z" fill="#6f9a72"/>
+            <circle cx="42" cy="47" r="2.4" fill="#2b3a30"/><circle cx="58" cy="47" r="2.4" fill="#2b3a30"/>
+            <path d="M44 56 Q50 61 56 56" fill="none" stroke="#2b3a30" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="37" cy="54" r="3.5" fill="#f2a9a0" opacity=".6"/><circle cx="63" cy="54" r="3.5" fill="#f2a9a0" opacity=".6"/>
+            <path d="M28 44 C28 24 72 24 72 44 C66 34 56 30 50 32 C44 30 34 34 28 44Z" fill="#7a5a3c"/>
+            <g transform="translate(62 14) scale(.22) rotate(20)" color="#3f6b45"><use href="#sprig"/></g>
+          </svg>
+        </div>
+        <div>
+          <div class="field"><small>Holder</small><b>Wellness Explorer</b></div>
+          <div class="field"><small>Event</small><b id="fEv"></b></div>
+          <div class="field"><small>Date of issue</small><b id="fDate"></b></div>
+          <div class="field"><small>Stamps needed</small><b id="fReq"></b></div>
+        </div>
+        <div class="sig"><small>Signature</small><i>feeling good</i></div>
+      </div>
+      <div class="mrz" id="mrz" aria-hidden="true"></div>
+    </section>
+
+    <section class="page" data-n="2" aria-label="Stamps">
+      <div class="ph"><h2>Visas &amp; stamps</h2><span>Booths</span></div>
+      <div class="count"><span class="dots" id="dots"></span><span id="countTxt"></span></div>
+      <div class="stamps" id="stamps"></div>
+    </section>
+
+    <section class="page" data-n="3" aria-label="Reward" id="rewardPage">
+      <div class="ph"><h2>Entry permit</h2><span>Reward</span></div>
+      <div class="reward" id="reward"></div>
+    </section>
+  </div>
+  <p class="msgcard hide" id="msgcard"></p>
+</div>
+
+<div class="desk hide" id="desk">
+  <button class="btn" id="scan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg>
+    Scan a booth to get stamped
+  </button>
+</div>
+
+<div class="note hide" id="note" role="status" aria-live="polite"></div>
+
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="box">
+    <h3 id="sheetT">Stamp desk</h3>
+    <p>Point your camera at the booth's QR code.</p>
+    <div class="viewer"><video id="video" playsinline muted></video></div>
+    <button class="ghost" id="close">Close</button>
+  </div>
+</div>
+
+<script src="vendor/jsQR.js"></script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const params = new URLSearchParams(location.search);
+const EID = params.get("e");
+const INKS = ["#2f6b3c", "#7a3b69", "#2e5a8a", "#c0563e", "#a8822a"];
+let ev = null, stream = null, busy = false, fresh = null, noteT;
+
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+let device = store.get("wp_device", null);
+if (!device) { device = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join(""); store.set("wp_device", device); }
+const vKey = "wp_visited_" + EID;
+let visited = store.get(vKey, {});
+if (Array.isArray(visited)) visited = Object.fromEntries(visited.map((id) => [id, Date.now()]));
+
+function note(t, bad) {
+  const n = $("#note"); n.textContent = t; n.className = "note" + (bad ? " bad" : "");
+  clearTimeout(noteT); noteT = setTimeout(() => n.classList.add("hide"), 3600);
+}
+const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const fmtDate = (t) => new Date(t).toLocaleDateString([], { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+
+function lines(name, max = 11) {
+  const out = []; let cur = "";
+  for (const w of name.split(" ")) {
+    if ((cur + " " + w).trim().length <= max) cur = (cur + " " + w).trim();
+    else { if (cur) out.push(cur); cur = w; }
+  }
+  if (cur) out.push(cur);
+  if (out.length > 3) { out.length = 3; out[2] = out[2].slice(0, max - 1) + "…"; }
+  return out;
+}
+
+function stamp(b, i, t) {
+  const h = hash(b.id), color = INKS[i % INKS.length], rot = (h % 22) - 11, round = h % 3 !== 0;
+  const L = lines(b.name), longest = Math.max(...L.map((l) => l.length));
+  const fs = Math.min(15, (round ? 104 : 122) / Math.max(longest, 5));
+  const date = esc(fmtDate(t));
+  const name = L.map((l, k) => `<text x="60" y="${60 + (k - (L.length - 1) / 2) * fs * 1.1 - 2}" font-size="${fs.toFixed(1)}">${esc(l)}</text>`).join("");
+  const body = round
+    ? `<circle cx="60" cy="60" r="55" stroke-width="3.2"/><circle cx="60" cy="60" r="39" stroke-width="1.3"/>
+       <path id="r${i}" d="M60,13 a47,47 0 1,1 0,94 a47,47 0 1,1 0,-94" stroke="none"/>
+       <text font-size="8.6" letter-spacing="1.6" font-family="Courier Prime,monospace" font-weight="700" stroke="none" fill="${color}"><textPath href="#r${i}">WELLNESS FAIR ✦ CHECKED IN ✦ ${date} ✦</textPath></text>
+       <g font-family="Fraunces,serif" font-weight="800" text-anchor="middle" fill="${color}" stroke="none">${name}</g>`
+    : `<rect x="6" y="18" width="108" height="84" rx="10" stroke-width="3.2"/><rect x="12" y="24" width="96" height="72" rx="6" stroke-width="1.2"/>
+       <text x="60" y="38" text-anchor="middle" font-size="8.5" letter-spacing="2" font-family="Courier Prime,monospace" font-weight="700" fill="${color}" stroke="none">ADMITTED</text>
+       <g font-family="Fraunces,serif" font-weight="800" text-anchor="middle" fill="${color}" stroke="none" transform="translate(0 4)">${name}</g>
+       <text x="60" y="89" text-anchor="middle" font-size="8" font-family="Courier Prime,monospace" font-weight="700" fill="${color}" stroke="none">${date}</text>`;
+  return `<svg viewBox="0 0 120 120" style="--r:${rot}deg;transform:rotate(${rot}deg)" role="img" aria-label="Stamped: ${esc(b.name)}">
+    <g fill="none" stroke="${color}" filter="url(#ink)" opacity=".9">${body}</g></svg>`;
+}
+
+function draw() {
+  const n = ev.booths.filter((b) => visited[b.id]).length, need = ev.required, done = n >= need;
+  $("#dots").innerHTML = Array.from({ length: need }, (_, k) => `<i class="${k < n ? "on" : ""}"></i>`).join("");
+  $("#countTxt").textContent = done ? `${n} stamps · all set!` : `${n} of ${need} stamps`;
+  $("#stamps").innerHTML = ev.booths.map((b, i) => visited[b.id]
+    ? `<div class="slot${fresh === b.id ? " fresh" : ""}" id="s-${esc(b.id)}">${stamp(b, i, visited[b.id])}</div>`
+    : `<div class="slot empty">${esc(b.name)}<em>not yet</em></div>`).join("");
+  $("#reward").innerHTML = done
+    ? `<div class="approved"><div class="a1">APPROVED</div><div class="a2">${esc(ev.reward)}</div></div><br>
+       <span class="valid" id="clock"></span><p>Show this page at the table to claim your treat.</p>`
+    : `<div class="locked"><b>${need - n} more stamp${need - n === 1 ? "" : "s"} to go</b>Visit booths, chat with them, then scan their QR code to unlock ${esc(ev.reward)}.</div>`;
+  tickClock();
+}
+function tickClock() { const c = $("#clock"); if (c) c.textContent = "VALID · " + new Date().toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit", second: "2-digit" }).toUpperCase(); }
+setInterval(tickClock, 1000);
+
+async function checkIn(eid, token) {
+  if (eid !== EID) return note("That code is for a different event.", true);
+  if (busy) return; busy = true;
+  try {
+    const r = await fetch("/api/scan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ e: eid, b: token, d: device }) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || "Couldn't stamp that one. Try again?");
+    const id = data.booth.id, again = !!visited[id];
+    if (!again) { visited[id] = Date.now(); store.set(vKey, visited); fresh = id; }
+    openBook(true);
+    draw(); fresh = null;
+    const el = document.getElementById("s-" + id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    const n = ev.booths.filter((b) => visited[b.id]).length;
+    note(again ? `You already have the ${data.booth.name} stamp.` : n === ev.required ? `Stamped! You unlocked ${ev.reward}!` : `Stamped by ${data.booth.name}!`);
+    if (!again && n === ev.required) setTimeout(() => $("#rewardPage").scrollIntoView({ behavior: "smooth", block: "center" }), 1400);
+  } catch (e) { note(e.message, true); }
+  finally { busy = false; }
+}
+
+function parse(text) {
+  try { const u = new URL(text); const e = u.searchParams.get("e"), b = u.searchParams.get("b"); return e && b ? { e, b } : null; } catch { return null; }
+}
+function stop() {
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  stream = null; $("#sheet").classList.add("hide");
+}
+async function start() {
+  if (!navigator.mediaDevices?.getUserMedia) return note("No camera here — use your phone's camera app to scan instead.", true);
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); }
+  catch { return note("Camera blocked — your phone's camera app works too!", true); }
+  $("#sheet").classList.remove("hide");
+  const v = $("#video"); v.srcObject = stream; await v.play().catch(() => {});
+  const c = document.createElement("canvas"), ctx = c.getContext("2d", { willReadFrequently: true });
+  const tick = () => {
+    if (!stream) return;
+    if (v.readyState >= 2 && v.videoWidth) {
+      c.width = v.videoWidth; c.height = v.videoHeight; ctx.drawImage(v, 0, 0);
+      const code = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: "dontInvert" });
+      const p = code && parse(code.data);
+      if (p) { stop(); checkIn(p.e, p.b); return; }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+$("#scan").addEventListener("click", start);
+$("#close").addEventListener("click", stop);
+
+function openBook(instant) {
+  const book = $("#book");
+  if (book.classList.contains("open")) return;
+  book.classList.add("open");
+  if (instant) book.classList.add("gone"); else setTimeout(() => book.classList.add("gone"), 900);
+  $("#desk").classList.remove("hide");
+  try { sessionStorage.setItem("wp_open_" + EID, "1"); } catch {}
+}
+$("#cover").addEventListener("click", () => ev && openBook(false));
+
+function fail(t) { $("#tap").classList.add("hide"); $("#msgcard").textContent = t; $("#msgcard").classList.remove("hide"); }
+
+async function init() {
+  if (!EID) return fail("Scan the “Start here” code at the entrance to get your passport.");
+  try {
+    const r = await fetch("/api/public/" + encodeURIComponent(EID));
+    if (!r.ok) throw new Error();
+    ev = await r.json();
+  } catch { return fail("Hmm, we couldn't find this event. Try scanning the code again."); }
+  document.title = ev.name + " Passport";
+  $("#coverEv").textContent = ev.name;
+  $("#fEv").textContent = ev.name;
+  $("#fDate").textContent = ev.date ? fmtDate(ev.date + "T12:00:00") : fmtDate(Date.now());
+  $("#fReq").textContent = `${ev.required} of ${ev.booths.length} booths`;
+  const pno = "WF" + device.slice(0, 7).toUpperCase();
+  $("#pno").textContent = "No. " + pno;
+  const mz = (s, n) => (s.toUpperCase().replace(/[^A-Z0-9]+/g, "<") + "<".repeat(n)).slice(0, n);
+  $("#mrz").textContent = mz("P<WELL<" + ev.name, 30) + mz(pno + "<" + (ev.date || "").replace(/-/g, "") + "<STAMPS" + ev.required, 30);
+  draw();
+  const b = params.get("b");
+  let opened = false; try { opened = !!sessionStorage.getItem("wp_open_" + EID); } catch {}
+  if (b) { history.replaceState(null, "", location.pathname + "?e=" + encodeURIComponent(EID)); checkIn(EID, b); }
+  else if (opened || Object.keys(visited).length) openBook(true);
+}
+init();
+}
+</script>
+</body>
+</html>
